@@ -42,7 +42,7 @@ class MCTS:
                 state.apply_move(node.move)
 
             # 2. Expansion
-            if node.untried_moves and not state.check_win():
+            if node.untried_moves and not state.get_winner():
                 move = random.choice(node.untried_moves)
                 node.untried_moves.remove(move)
                 state.apply_move(move) # advance state
@@ -53,28 +53,34 @@ class MCTS:
 
             # 3. Simulation (Rollout)
             sim_state = copy.deepcopy(state)
-            winner = sim_state.check_win()
+
+
+            #Checks for winner or draw
+            winner = sim_state.get_winner()
+            
             while not winner and sim_state.legal_moves():
                 legal_moves = sim_state.legal_moves()
                 if not legal_moves:
                     break
                 random_move = random.choice(legal_moves)
                 sim_state.apply_move(random_move)
-                winner = sim_state.check_win()
+                winner = sim_state.get_winner()
 
             # 4. Backpropagation
             while node is not None:
                 node.visits += 1
                 if winner == root_player:
                     node.wins += 1.0
-                elif not winner:
+                elif winner == None:
                     node.wins += 0.5  
+                elif winner != root_player:
+                    node.wins -= 10
                 node = node.parent
 
         if not root.children:
-            return random.choice(sim_state.legal_moves()) + 1
+            return random.choice(sim_state.legal_moves())
         
         best_child_node = max(root.children, key=lambda c: c.visits)
         
-        # Return 1-7
-        return best_child_node.move + 1
+        # Return 0-6
+        return best_child_node.move
