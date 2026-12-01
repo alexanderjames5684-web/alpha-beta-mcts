@@ -4,7 +4,6 @@ import random
 import unittest
 
 from game.game import ConnectFour
-from agents.mcts import MCTS
 
 
 class GameTests(unittest.TestCase):
