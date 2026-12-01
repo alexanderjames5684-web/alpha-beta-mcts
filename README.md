@@ -196,12 +196,12 @@ Everyone will test their own part, review at least one teammate's work, and help
 
 - [x] Select project topic
 - [x] Research Alpha-Beta Pruning
-- [ ] Research Monte Carlo Tree Search
+- [x] Research Monte Carlo Tree Search
 - [x] Select game environment
 - [x] Design game architecture
 - [x] Implement and test complete Connect Four rules on `game-environment`
 - [x] Add the shared game-state interface and terminal display
-- [ ] Merge the completed environment into `main`
+- [x] Merge the completed environment into `main`
 - [ ] Implement baseline agent
 - [ ] Implement Alpha-Beta agent
 - [ ] Implement MCTS agent
