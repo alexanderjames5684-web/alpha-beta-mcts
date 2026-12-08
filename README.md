@@ -202,13 +202,13 @@ Everyone will test their own part, review at least one teammate's work, and help
 - [x] Implement and test complete Connect Four rules on `game-environment`
 - [x] Add the shared game-state interface and terminal display
 - [x] Merge the completed environment into `main`
-- [ ] Implement baseline agent
-- [ ] Implement Alpha-Beta agent
-- [ ] Implement MCTS agent
-- [ ] Build tournament system
-- [ ] Run experiments
-- [ ] Analyze results
-- [ ] Document findings
+- [x] Implement baseline agent
+- [x] Implement Alpha-Beta agent
+- [x] Implement MCTS agent
+- [x] Build tournament system
+- [x] Run experiments
+- [x] Analyze results
+- [x] Document findings
 
 ---
 
