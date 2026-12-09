@@ -73,8 +73,7 @@ class MCTS:
                     node.wins += 1.0
                 elif winner == None:
                     node.wins += 0.5  
-                elif winner != root_player:
-                    node.wins -= 10
+                
                 node = node.parent
 
         if not root.children:
